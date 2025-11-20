@@ -1,6 +1,23 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicatorComponent, StyleSheet, Text, View } from 'react-native';
 import HomeScreen from './src/screens/homeScreen';
+import { useAuth, AuthProvider } from './src/context/AuthContext';
+import LoginScreen from './src/screens/loginScreen';
+
+const AppContent: React.FC = () => {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <ActivityIndicatorComponent size="large" color="#007AFF" />
+        <Text>Carregando...</Text>
+      </View>
+    );
+  }
+
+  return user ? <HomeScreen /> : <LoginScreen />;
+};
 
 
 export default function App() {
